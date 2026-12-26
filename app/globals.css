@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Surfaces — Architectural Stone + Deep Navy + Gold */
+  --surface-canvas: #f4f3ee;
+  --surface-subtle: #e9e7df;
+  --surface-elevated: #ffffff;
+  --surface-inverse: #12233f;
+  --surface-inverse-deep: #0c192e;
+  --surface-smoked: rgba(12, 25, 46, 0.82);
+  --surface-smoked-strong: rgba(12, 25, 46, 0.92);
+  --surface-frosted-top: rgba(255, 255, 255, 0.16);
+  --surface-frosted-bottom: rgba(255, 255, 255, 0.24);
+
+  /* Ink (Navy-tinted architectural hierarchy) */
+  --ink-primary: #12233f;
+  --ink-secondary: #46536a;
+  --ink-muted: #768296;
+  --ink-inverse: #ffffff;
+  --ink-inverse-muted: rgba(255, 255, 255, 0.72);
+
+  /* Architectural hairlines */
+  --border-hairline: rgba(18, 35, 63, 0.14);
+  --border-strong: rgba(18, 35, 63, 0.34);
+  --border-inverse: rgba(255, 255, 255, 0.22);
+
+  /* Signature Brand Accents (Gold / Yellow + Semantic) */
+  --accent-gold: #e1b857;
+  --accent-gold-light: #f2d27c;
+  --accent-gold-deep: #b88c2a;
+  --accent-bronze: #b88c2a;
+  --accent-whatsapp: #25d366;
+  --accent-danger: #b5382e;
+
+  /* Glass blur */
+  --glass-blur: 32px;
+
+  /* Radii (architectural 0px + pill tags) */
+  --radius-none: 0px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-dramatic: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 180ms;
+  --duration-base: 360ms;
+  --duration-editorial: 720ms;
+}
+
+@theme inline {
+  --color-canvas: var(--surface-canvas);
+  --color-subtle: var(--surface-subtle);
+  --color-elevated: var(--surface-elevated);
+  --color-inverse: var(--surface-inverse);
+  --color-inverse-deep: var(--surface-inverse-deep);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-inverse: var(--ink-inverse);
+
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+  --color-hairline-inverse: var(--border-inverse);
+
+  --color-gold: var(--accent-gold);
+  --color-gold-light: var(--accent-gold-light);
+  --color-gold-deep: var(--accent-gold-deep);
+  --color-bronze: var(--accent-bronze);
+  --color-whatsapp: var(--accent-whatsapp);
+  --color-danger: var(--accent-danger);
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  * {
+    border-color: var(--border-hairline);
+  }
+}
+
+html {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Signature Brand Smoked & Frosted Glass Surfaces */
+.glass-smoked {
+  background-color: var(--surface-smoked);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(225, 184, 87, 0.24);
+}
+
+.glass-smoked-sheen {
+  background-color: var(--surface-smoked-strong);
+  background-image: linear-gradient(
+    135deg,
+    rgba(225, 184, 87, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 45%,
+    rgba(225, 184, 87, 0.06) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(225, 184, 87, 0.28);
+}
+
+.glass-frosted {
+  background-image: linear-gradient(
+    180deg,
+    var(--surface-frosted-top) 0%,
+    var(--surface-frosted-bottom) 100%
+  );
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Tabular numerals for prices and surface specs */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial display typography utility */
+.display-xl {
+  font-size: clamp(2.5rem, 6vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+}
+
+.display-lg {
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 300;
+}
+
+.display-md {
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem; /* 11px */
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

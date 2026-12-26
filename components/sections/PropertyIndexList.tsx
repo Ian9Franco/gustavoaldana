@@ -80,10 +80,17 @@ export function PropertyIndexList({ properties }: PropertyIndexListProps) {
               <Badge variant={isHovered ? "gold" : "default"}>
                 {OPERATION_LABELS[property.operation]}
               </Badge>
-              <Badge variant="default">{property.specs.rooms} AMB</Badge>
-              <Badge variant="default">
-                {formatArea(property.specs.totalArea)}
-              </Badge>
+              {property.specs.rooms > 0 && (
+                <Badge variant="default">{property.specs.rooms} AMB</Badge>
+              )}
+              {property.specs.totalArea > 0 && (
+                <Badge variant="default">
+                  {formatArea(property.specs.totalArea)}
+                </Badge>
+              )}
+              {property.specs.rooms === 0 && property.specs.totalArea === 0 && (
+                <Badge variant="default">{property.locationLabel}</Badge>
+              )}
             </motion.div>
 
             <motion.div

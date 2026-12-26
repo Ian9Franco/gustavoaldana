@@ -5,6 +5,8 @@ import { getPropertyRepository } from "@/lib/crm";
 import { OPERATION_LABELS } from "@/lib/types/property";
 import { formatCurrency } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+
 interface PropertyPageProps {
   params: Promise<{ slug: string }>;
 }

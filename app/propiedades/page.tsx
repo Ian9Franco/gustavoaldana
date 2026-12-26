@@ -7,6 +7,8 @@ import type {
   PropertyType,
 } from "@/lib/types/property";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Propiedades",
   description:

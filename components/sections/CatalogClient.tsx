@@ -53,7 +53,7 @@ const SORT_OPTIONS: {
 interface CatalogClientProps {
   initialProperties: Property[];
   initialFilters: PropertyFilterParams;
-  source: "crm-mock" | "propi-api";
+  source: "crm-mock" | "propi-api" | "supabase";
 }
 
 function CatalogContent({
@@ -146,7 +146,11 @@ function CatalogContent({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Eyebrow>
               CATÁLOGO DE PROPIEDADES ·{" "}
-              {source === "propi-api" ? "PROPI CRM EN VIVO" : "VISTA PREVIA CRM"}
+              {source === "supabase"
+                ? "SUPABASE EN VIVO"
+                : source === "propi-api"
+                  ? "PROPI CRM EN VIVO"
+                  : "VISTA PREVIA CRM"}
             </Eyebrow>
             <span className="mono-label text-ink-muted tabular-nums">
               {filtered.length}{" "}

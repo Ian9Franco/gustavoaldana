@@ -61,6 +61,8 @@ export interface Property {
   amenities: string[];
   description: string;
   images: PropertyImage[];
+  /** Optional public MP4 URL stored in Supabase Storage `media` bucket (`video_path`) */
+  videoUrl?: string | null;
   featured: boolean;
   updatedAt: string;
 }
@@ -80,7 +82,7 @@ export interface PropertyFilterParams {
 export interface PropertyListResult {
   items: Property[];
   total: number;
-  source: "crm-mock" | "propi-api";
+  source: "crm-mock" | "propi-api" | "supabase";
   agency?: AgencyPublicInfo;
 }
 

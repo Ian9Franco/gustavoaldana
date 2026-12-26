@@ -104,20 +104,28 @@ function PropertyDetailContent({
   }
 
   const specsList = [
-    { label: "Superficie total", value: formatArea(property.specs.totalArea) },
-    {
-      label: "Superficie cubierta",
-      value: formatArea(property.specs.coveredArea),
-    },
-    { label: "Ambientes", value: String(property.specs.rooms) },
-    { label: "Dormitorios", value: String(property.specs.bedrooms) },
-    { label: "Baños", value: String(property.specs.bathrooms) },
-    {
-      label: "Cocheras",
-      value:
-        property.specs.garages > 0 ? String(property.specs.garages) : "Sin cochera",
-    },
-  ];
+    property.specs.totalArea > 0
+      ? { label: "Superficie total", value: formatArea(property.specs.totalArea) }
+      : null,
+    property.specs.coveredArea > 0
+      ? {
+          label: "Superficie cubierta",
+          value: formatArea(property.specs.coveredArea),
+        }
+      : null,
+    property.specs.rooms > 0
+      ? { label: "Ambientes", value: String(property.specs.rooms) }
+      : null,
+    property.specs.bedrooms > 0
+      ? { label: "Dormitorios", value: String(property.specs.bedrooms) }
+      : null,
+    property.specs.bathrooms > 0
+      ? { label: "Baños", value: String(property.specs.bathrooms) }
+      : null,
+    property.specs.garages > 0
+      ? { label: "Cocheras", value: String(property.specs.garages) }
+      : null,
+  ].filter(Boolean) as { label: string; value: string }[];
 
   return (
     <div className="pb-28 pt-10 sm:pt-14">
@@ -259,24 +267,43 @@ function PropertyDetailContent({
         <section className="mt-14 grid gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-7">
             {/* Hairline Specs Grid */}
-            <div>
-              <Eyebrow>FICHA TÉCNICA</Eyebrow>
-              <dl className="mt-5 grid grid-cols-2 border-l border-t border-hairline sm:grid-cols-3">
-                {specsList.map((spec) => (
-                  <div
-                    key={spec.label}
-                    className="border-b border-r border-hairline p-5"
-                  >
-                    <dt className="mono-label text-[10px] text-ink-muted">
-                      {spec.label}
-                    </dt>
-                    <dd className="tabular-nums mt-2 text-lg font-normal text-ink">
-                      {spec.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            {specsList.length > 0 && (
+              <div>
+                <Eyebrow>FICHA TÉCNICA</Eyebrow>
+                <dl className="mt-5 grid grid-cols-2 border-l border-t border-hairline sm:grid-cols-3">
+                  {specsList.map((spec) => (
+                    <div
+                      key={spec.label}
+                      className="border-b border-r border-hairline p-5"
+                    >
+                      <dt className="mono-label text-[10px] text-ink-muted">
+                        {spec.label}
+                      </dt>
+                      <dd className="tabular-nums mt-2 text-lg font-normal text-ink">
+                        {spec.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+
+            {/* Video tour (Supabase Storage MP4) */}
+            {property.videoUrl && (
+              <div>
+                <Eyebrow>RECORRIDO EN VIDEO</Eyebrow>
+                <div className="mt-4 overflow-hidden border border-hairline bg-inverse">
+                  <video
+                    src={property.videoUrl}
+                    poster={activeImage?.url}
+                    controls
+                    playsInline
+                    preload="none"
+                    className="aspect-video w-full object-cover"
+                  />
+                </div>
+              </div>
+            )}
 
             {/* Description */}
             <div>

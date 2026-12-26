@@ -118,21 +118,27 @@ export function PropertyCard({
         </div>
 
         <div className="mt-5 border-t border-hairline pt-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-secondary tabular-nums">
-            <span>{formatArea(property.specs.totalArea)} tot.</span>
-            <span className="text-hairline-strong">/</span>
-            <span>{property.specs.rooms} amb.</span>
-            <span className="text-hairline-strong">/</span>
-            <span>{property.specs.bedrooms} dorm.</span>
-            {property.specs.garages > 0 && (
-              <>
-                <span className="text-hairline-strong">/</span>
+          {(property.specs.totalArea > 0 ||
+            property.specs.rooms > 0 ||
+            property.specs.bedrooms > 0 ||
+            property.specs.garages > 0) && (
+            <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-secondary tabular-nums">
+              {property.specs.totalArea > 0 && (
+                <span>{formatArea(property.specs.totalArea)} tot.</span>
+              )}
+              {property.specs.rooms > 0 && (
+                <span>{property.specs.rooms} amb.</span>
+              )}
+              {property.specs.bedrooms > 0 && (
+                <span>{property.specs.bedrooms} dorm.</span>
+              )}
+              {property.specs.garages > 0 && (
                 <span>{property.specs.garages} coch.</span>
-              </>
-            )}
-          </div>
+              )}
+            </div>
+          )}
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             {onScheduleVisit ? (
               <Button
                 variant="outline"

@@ -38,7 +38,7 @@ export function PropertyCard({
       whileHover={prefersReduced ? undefined : { y: -5 }}
       transition={{ duration: 0.35, ease: easings.architectural }}
       className={cn(
-        "group relative flex flex-col border border-hairline bg-canvas transition-colors duration-300 hover:border-inverse",
+        "group relative flex h-full flex-col border border-hairline bg-canvas transition-colors duration-300 hover:border-inverse",
         className
       )}
     >
@@ -95,8 +95,8 @@ export function PropertyCard({
         </div>
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="pb-5">
           <div className="flex items-center justify-between gap-3">
             <span className="mono-label text-[10px] text-ink-muted">
               + {PROPERTY_TYPE_LABELS[property.propertyType]} ·{" "}
@@ -112,12 +112,12 @@ export function PropertyCard({
               {property.title}
             </Link>
           </h3>
-          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-secondary">
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-secondary">
             {property.subtitle}
           </p>
         </div>
 
-        <div className="mt-5 border-t border-hairline pt-4">
+        <div className="mt-auto border-t border-hairline pt-4">
           {(property.specs.totalArea > 0 ||
             property.specs.rooms > 0 ||
             property.specs.bedrooms > 0 ||

@@ -327,7 +327,7 @@ function CatalogContent({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.32, ease: easings.architectural }}
-                className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+                className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3"
               >
                 {filtered.map((property, index) => (
                   <motion.div
@@ -340,10 +340,12 @@ function CatalogContent({
                       delay: Math.min(index * 0.05, 0.25),
                       ease: easings.architectural,
                     }}
+                    className="flex h-full"
                   >
                     <PropertyCard
                       property={property}
                       onScheduleVisit={(p) => openVisitDrawer(p)}
+                      className="w-full"
                     />
                   </motion.div>
                 ))}

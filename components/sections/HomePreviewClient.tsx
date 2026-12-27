@@ -342,12 +342,13 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
             </div>
           </div>
 
-          <StaggerGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerGroup className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featured.slice(0, 3).map((property) => (
-              <StaggerItem key={property.id}>
+              <StaggerItem key={property.id} className="flex h-full">
                 <PropertyCard
                   property={property}
                   onScheduleVisit={(p) => openVisitDrawer(p)}
+                  className="w-full"
                 />
               </StaggerItem>
             ))}

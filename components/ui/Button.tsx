@@ -83,6 +83,12 @@ function MorphArrow({
   hovered: boolean;
   type: "bent" | "right";
 }) {
+  const stemPath = type === "bent" ? "M1 1V7H14" : "M1 6H14";
+  const diamondPath =
+    type === "bent"
+      ? "M11.6 3.8L14.8 7L11.6 10.2L8.4 7Z"
+      : "M11.6 2.8L14.8 6L11.6 9.2L8.4 6Z";
+
   return (
     <svg
       viewBox="0 0 16 12"
@@ -91,30 +97,21 @@ function MorphArrow({
       className="h-3 w-4 shrink-0 overflow-visible"
     >
       <motion.path
-        d={type === "bent" ? "M1 1V7H12.5" : "M1 6H12.5"}
+        d={stemPath}
         stroke="currentColor"
-        strokeWidth="1.15"
+        strokeWidth="1.2"
+        strokeLinecap="square"
         initial={false}
         animate={{ pathLength: hovered ? 0 : 1, opacity: hovered ? 0 : 1 }}
         transition={{ duration: 0.42, ease: easings.outQuart }}
       />
-      <motion.rect
-        x="9.5"
-        y={type === "bent" ? "4.5" : "3.5"}
-        width="4.8"
-        height="4.8"
-        transform={
-          type === "bent"
-            ? "rotate(45 11.9 6.9)"
-            : "rotate(45 11.9 5.9)"
-        }
+      <motion.path
+        d={diamondPath}
         stroke="currentColor"
-        strokeWidth="1.15"
+        strokeWidth="1.2"
+        strokeLinejoin="miter"
         initial={false}
-        animate={{
-          pathLength: hovered ? 1 : 0.52,
-          scale: hovered ? 1.05 : 1,
-        }}
+        animate={{ pathLength: hovered ? 1 : 0.5 }}
         transition={{ duration: 0.48, ease: easings.outQuart }}
       />
     </svg>

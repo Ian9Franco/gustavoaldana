@@ -153,7 +153,7 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
           }
           className="relative z-10 w-full"
         >
-          <Container className="pb-32 pt-36 sm:pb-36 sm:pt-40">
+          <Container className="pb-28 pt-28 sm:pb-36 sm:pt-40">
             {/* Centered Stacked Editorial Headline (exact fluid.glass cadence) */}
             <div className="mx-auto max-w-4xl text-center">
               <TextSplit
@@ -165,7 +165,7 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
             </div>
 
             {/* fluid.glass Hairline Split Statement beneath Headline */}
-            <div className="mx-auto mt-16 max-w-4xl sm:mt-20">
+            <div className="mx-auto mt-10 max-w-4xl sm:mt-20">
               <motion.div
                 initial={prefersReduced ? false : { scaleX: 0 }}
                 animate={{ scaleX: 1 }}

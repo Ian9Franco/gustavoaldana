@@ -108,7 +108,7 @@ export function SiteShell({ children, topBarTone = "dark" }: SiteShellProps) {
               : "border-b border-hairline bg-canvas text-ink"
           )}
         >
-          <Container className="flex h-20 items-center justify-between gap-4">
+          <Container className="flex h-16 items-center justify-between gap-3 sm:h-20 sm:gap-4">
             <Link
               href="/propiedades"
               className="mono-label relative hidden py-1 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 after:ease-[cubic-bezier(1,0,0,1)] hover:text-gold hover:after:origin-left hover:after:scale-x-100 sm:inline-flex"
@@ -118,10 +118,10 @@ export function SiteShell({ children, topBarTone = "dark" }: SiteShellProps) {
 
             <Link
               href="/"
-              className="group inline-flex items-center gap-2.5 text-center text-base font-normal tracking-[-0.015em] sm:text-lg"
+              className="group inline-flex min-w-0 items-center gap-2 text-base font-normal tracking-[-0.015em] sm:gap-2.5 sm:text-lg"
             >
-              <BrandMonogram className="h-6 w-7 text-gold transition-transform duration-300 group-hover:scale-105" />
-              <span>
+              <BrandMonogram className="h-5 w-6 shrink-0 text-gold transition-transform duration-300 group-hover:scale-105 sm:h-6 sm:w-7" />
+              <span className="truncate">
                 Gustavo <span className="text-gold">Aldana</span>{" "}
                 <span className="hidden opacity-75 sm:inline">Propiedades</span>
               </span>
@@ -130,9 +130,10 @@ export function SiteShell({ children, topBarTone = "dark" }: SiteShellProps) {
             <button
               type="button"
               onClick={() => openVisitDrawer(null)}
-              className="mono-label relative cursor-pointer py-1 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 after:ease-[cubic-bezier(1,0,0,1)] hover:text-gold hover:after:origin-left hover:after:scale-x-100"
+              className="mono-label relative shrink-0 cursor-pointer py-1 text-[10px] transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-gold after:transition-transform after:duration-500 after:ease-[cubic-bezier(1,0,0,1)] hover:text-gold hover:after:origin-left hover:after:scale-x-100 sm:text-[11px]"
             >
-              ↳ AGENDAR VISITA
+              <span className="hidden sm:inline">↳ AGENDAR VISITA</span>
+              <span className="sm:hidden">↳ VISITAR</span>
             </button>
           </Container>
         </header>
@@ -220,7 +221,7 @@ export function SiteShell({ children, topBarTone = "dark" }: SiteShellProps) {
         </footer>
 
         {/* Floating Bottom-Center Navy Smoked-Glass Navigation */}
-        <div className="pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-3 sm:bottom-5 sm:px-4">
           <nav
             aria-label="Navegación principal"
             className="pointer-events-auto glass-smoked flex h-13 w-full max-w-[360px] items-center justify-between px-4 text-ink-inverse"

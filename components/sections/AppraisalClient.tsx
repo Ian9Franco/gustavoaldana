@@ -8,6 +8,7 @@ import { Divider } from "@/components/ui/Divider";
 import { Button } from "@/components/ui/Button";
 import { ChipToggleGroup } from "@/components/ui/ChipToggle";
 import { Input, Textarea } from "@/components/ui/Input";
+import { InquiryError } from "@/components/ui/InquiryError";
 import { CustomSelect } from "@/components/ui/CustomSelect";
 import { TextSplit } from "@/components/motion/TextSplit";
 import { Reveal } from "@/components/motion/Reveal";
@@ -95,7 +96,7 @@ function AppraisalContent() {
   }
 
   return (
-    <div className="pb-28 pt-12 sm:pt-16">
+    <div className="pb-[calc(var(--floating-nav-space)+2.5rem)] pt-12 sm:pt-16">
       <Container>
         <section className="pb-14">
           <Eyebrow>TASACIONES PROFESIONALES</Eyebrow>
@@ -245,9 +246,7 @@ function AppraisalContent() {
                 </div>
 
                 {errorMsg && (
-                  <p className="text-xs text-danger" role="alert">
-                    {errorMsg}
-                  </p>
+                  <InquiryError message={errorMsg} whatsappUrl={whatsappUrl} />
                 )}
 
                 <Button

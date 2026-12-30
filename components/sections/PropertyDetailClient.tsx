@@ -12,6 +12,7 @@ import { Divider } from "@/components/ui/Divider";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input, Textarea } from "@/components/ui/Input";
+import { InquiryError } from "@/components/ui/InquiryError";
 import { PropertyCard } from "@/components/ui/PropertyCard";
 import { transitions } from "@/lib/motion";
 import {
@@ -128,7 +129,7 @@ function PropertyDetailContent({
   ].filter(Boolean) as { label: string; value: string }[];
 
   return (
-    <div className="pb-28 pt-10 sm:pt-14">
+    <div className="pb-[calc(var(--floating-nav-space)+2.5rem)] pt-10 sm:pt-14">
       <Container>
         {/* Top Breadcrumb + CRM Ref */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-5">
@@ -410,9 +411,7 @@ function PropertyDetailContent({
                   />
 
                   {errorMsg && (
-                    <p className="text-xs text-danger" role="alert">
-                      {errorMsg}
-                    </p>
+                    <InquiryError message={errorMsg} whatsappUrl={whatsappUrl} />
                   )}
 
                   <Button

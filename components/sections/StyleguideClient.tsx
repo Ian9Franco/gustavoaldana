@@ -53,7 +53,7 @@ function StyleguideContent({ properties }: StyleguideClientProps) {
   ];
 
   return (
-    <div className="pb-28 pt-12 sm:pt-16">
+    <div className="pb-[calc(var(--floating-nav-space)+2.5rem)] pt-12 sm:pt-16">
       <Container>
         {/* Header */}
         <section className="pb-14">

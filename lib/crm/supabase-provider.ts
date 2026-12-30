@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { resolveInmobiliariaId } from "@/lib/crm/agency";
 import type { PropertyRepository } from "@/lib/crm/repository";
 import type {
   Property,
@@ -61,11 +62,19 @@ function getFallbackImage(seed: string): string {
 
 export class SupabasePropertyRepository implements PropertyRepository {
   private readonly client: SupabaseClient;
+  private agencyIdPromise: Promise<string> | null = null;
 
   constructor(url: string, publishableKey: string) {
     this.client = createClient(url, publishableKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
+  }
+
+  private getAgencyId(): Promise<string> {
+    if (!this.agencyIdPromise) {
+      this.agencyIdPromise = resolveInmobiliariaId(this.client);
+    }
+    return this.agencyIdPromise;
   }
 
   private publicUrl(path: string): string {
@@ -126,10 +135,12 @@ export class SupabasePropertyRepository implements PropertyRepository {
   }
 
   async list(filters: PropertyFilterParams = {}): Promise<PropertyListResult> {
+    const agencyId = await this.getAgencyId();
     let query = this.client
       .from("propiedades")
       .select("id, inmobiliaria_id, titulo, descripcion, operacion, precio, moneda, ciudad, video_path, publicada, creada, fotos(id, path, thumb_path, orden)")
       .eq("publicada", true)
+      .eq("inmobiliaria_id", agencyId)
       .order("creada", { ascending: false });
 
     if (filters.operation && filters.operation !== "all") {
@@ -184,10 +195,12 @@ export class SupabasePropertyRepository implements PropertyRepository {
   }
 
   async getBySlug(slug: string): Promise<Property | null> {
+    const agencyId = await this.getAgencyId();
     const { data, error } = await this.client
       .from("propiedades")
       .select("id, inmobiliaria_id, titulo, descripcion, operacion, precio, moneda, ciudad, video_path, publicada, creada, fotos(id, path, thumb_path, orden)")
       .eq("id", slug)
+      .eq("inmobiliaria_id", agencyId)
       .eq("publicada", true)
       .maybeSingle();
 

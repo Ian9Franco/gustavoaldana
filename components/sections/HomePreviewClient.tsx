@@ -118,7 +118,7 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
       {/* 1. Full-bleed Architectural Video Hero (fluid.glass editorial composition) */}
       <section
         ref={heroRef}
-        className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-x-clip bg-inverse text-ink-inverse"
+        className="relative flex min-h-[100svh] w-full flex-col overflow-x-clip bg-inverse text-ink-inverse"
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           <motion.div
@@ -145,6 +145,7 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
           />
         </div>
 
+        <div className="relative z-10 flex min-h-[100svh] flex-1 flex-col">
         <motion.div
           style={
             prefersReduced
@@ -153,19 +154,19 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
           }
           className="relative z-10 w-full"
         >
-          <Container className="pb-28 pt-28 sm:pb-36 sm:pt-40">
+          <Container className="hero-copy pb-4 pt-20 sm:pb-6 sm:pt-28">
             {/* Centered Stacked Editorial Headline (exact fluid.glass cadence) */}
             <div className="mx-auto max-w-4xl text-center">
               <TextSplit
                 as="h1"
                 delay={0.2}
                 text="Propiedades pensadas para quienes eligen con visión."
-                className="display-xl justify-center text-white"
+                className="display-xl hero-title justify-center text-white"
               />
             </div>
 
             {/* fluid.glass Hairline Split Statement beneath Headline */}
-            <div className="mx-auto mt-10 max-w-4xl sm:mt-20">
+            <div className="mx-auto mt-6 max-w-4xl sm:mt-10">
               <motion.div
                 initial={prefersReduced ? false : { scaleX: 0 }}
                 animate={{ scaleX: 1 }}
@@ -208,24 +209,24 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
             </div>
           </Container>
         </motion.div>
-      </section>
 
-      {/* 1B. Smoked-Glass Quick Search Bar anchored cleanly below the Hero */}
-      <section className="relative z-20 -mt-12 pb-6">
-        <Container>
-          <motion.form
-            onSubmit={handleQuickSearch}
-            initial={prefersReduced ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.72, ease: easings.outQuart }}
-            className="glass-smoked-sheen mx-auto grid max-w-5xl gap-3 p-3.5 sm:grid-cols-2 sm:p-4 lg:grid-cols-12"
-          >
+        <div className="min-h-4 flex-1" aria-hidden="true" />
+
+        {/* Quick search sits inside the hero, above the floating nav */}
+        <div className="relative z-20 w-full pb-[var(--floating-nav-space)]">
+          <Container>
+            <motion.form
+              onSubmit={handleQuickSearch}
+              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.72, ease: easings.outQuart }}
+              className="hero-search glass-smoked-sheen mx-auto grid max-w-5xl gap-3 p-3.5 sm:grid-cols-2 sm:p-4 lg:grid-cols-12"
+            >
             <div className="lg:col-span-3">
               <CustomSelect
                 id="hero-op"
                 tone="smoked"
-                placement="bottom"
+                placement="top"
                 prefix="OPERACIÓN:"
                 value={operation}
                 onChange={setOperation}
@@ -237,7 +238,7 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
               <CustomSelect
                 id="hero-type"
                 tone="smoked"
-                placement="bottom"
+                placement="top"
                 prefix="TIPO:"
                 value={propertyType}
                 onChange={setPropertyType}
@@ -277,8 +278,10 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
                 Buscar
               </Button>
             </motion.div>
-          </motion.form>
-        </Container>
+            </motion.form>
+          </Container>
+        </div>
+        </div>
       </section>
 
       {/* 2. Editorial Statement + Centered Architectural Parallax (fluid.glass band) */}
@@ -473,7 +476,7 @@ function HomeContent({ featured, allProperties }: HomeClientProps) {
       </section>
 
       {/* 6. Closing 1px-Bordered Architectural CTA Box (Tasaciones & Contacto) */}
-      <section className="pb-24">
+      <section className="pb-[calc(var(--floating-nav-space)+2rem)]">
         <Container>
           <div className="grid items-center gap-10 border border-hairline bg-canvas p-8 sm:p-12 lg:grid-cols-12 lg:p-16">
             <div className="lg:col-span-7">

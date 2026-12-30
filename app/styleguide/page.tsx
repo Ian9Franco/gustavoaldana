@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "Styleguide & Design System",
   description:
     "Sistema de diseño vivo, tokens visuales y componentes de Gustavo Aldana Propiedades.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+  alternates: { canonical: "/styleguide" },
 };
 
 export default async function StyleguidePage() {

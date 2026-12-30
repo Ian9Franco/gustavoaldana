@@ -6,6 +6,7 @@ import { ChipToggleGroup } from "@/components/ui/ChipToggle";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
+import { InquiryError } from "@/components/ui/InquiryError";
 import type { Property } from "@/lib/types/property";
 import { formatCurrency } from "@/lib/utils";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -233,8 +234,8 @@ export function VisitDrawer({ open, onClose, property }: VisitDrawerProps) {
           </div>
 
           {errorMsg && (
-            <div className="py-4 text-xs text-danger" role="alert">
-              {errorMsg}
+            <div className="py-4">
+              <InquiryError message={errorMsg} whatsappUrl={whatsappUrl} />
             </div>
           )}
 

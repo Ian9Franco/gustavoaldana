@@ -141,7 +141,7 @@ export function SiteShell({ children, topBarTone = "dark" }: SiteShellProps) {
         <main className="flex-1">{children}</main>
 
         {/* Full-bleed architectural Navy & Gold footer */}
-        <footer className="relative overflow-hidden bg-inverse pb-32 pt-20 text-ink-inverse">
+        <footer className="relative overflow-hidden bg-inverse pb-[calc(var(--floating-nav-space)+3.5rem)] pt-20 text-ink-inverse">
           <Container>
             <div className="flex flex-col items-center text-center">
               <BrandMonogram className="h-11 w-12 text-gold" />
@@ -177,12 +177,6 @@ export function SiteShell({ children, topBarTone = "dark" }: SiteShellProps) {
                     {link.label}
                   </Link>
                 ))}
-                <Link
-                  href="/styleguide"
-                  className="mono-label text-[10px] text-white/80 transition-colors hover:text-gold"
-                >
-                  Styleguide
-                </Link>
               </div>
 
               <div className="flex items-center justify-start sm:justify-center">
@@ -221,10 +215,10 @@ export function SiteShell({ children, topBarTone = "dark" }: SiteShellProps) {
         </footer>
 
         {/* Floating Bottom-Center Navy Smoked-Glass Navigation */}
-        <div className="pointer-events-none fixed inset-x-0 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex justify-center px-3 sm:bottom-5 sm:px-4">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[var(--floating-nav-offset)] z-40 flex justify-center px-3 sm:px-4">
           <nav
             aria-label="Navegación principal"
-            className="pointer-events-auto glass-smoked flex h-13 w-full max-w-[360px] items-center justify-between px-4 text-ink-inverse"
+            className="pointer-events-auto glass-smoked flex h-[var(--floating-nav-height)] w-full max-w-[360px] items-center justify-between px-4 text-ink-inverse"
           >
             <Link
               href="/"
@@ -324,14 +318,7 @@ export function SiteShell({ children, topBarTone = "dark" }: SiteShellProps) {
                     })}
                   </ul>
 
-                  <div className="mt-7 grid grid-cols-2 gap-3 border-t border-hairline-inverse pt-5 text-xs text-white/65">
-                    <Link
-                      href="/styleguide"
-                      onClick={() => setMenuOpen(false)}
-                      className="mono-label text-[10px] hover:text-white"
-                    >
-                      → STYLEGUIDE
-                    </Link>
+                  <div className="mt-7 border-t border-hairline-inverse pt-5 text-xs text-white/65">
                     <a
                       href={whatsappUrl}
                       target="_blank"
